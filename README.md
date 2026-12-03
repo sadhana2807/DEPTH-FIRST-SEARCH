@@ -103,6 +103,41 @@ G F <BR>
 <hr>
 ['0', '1', '2', '3', '4']
 <hr>
+## Program :
+
+```python
+def bfs(graph, start, visited, path):
+queue = deque()
+path.append(start)
+queue.append(start)
+visited[start] = True
+while len(queue) != 0:
+tmpnode = queue.popleft()
+# Visit all unvisited neighbors
+for neighbour in graph[tmpnode]:
+if not visited[neighbour]:
+visited[neighbour] = True
+queue.append(neighbour)
+path.append(neighbour)
+return path
+print("enter vertices and edges")
+graph = defaultdict(list)
+v, e = map(int, input().split())
+print("enter edges u v")
+for i in range(e):
+u, v = input().split()
+graph[u].append(v)
+graph[v].append(u) # assuming undirected graph
+start = input("Enter start node: ")
+path = []
+visited = defaultdict(bool)
+traversedpath = bfs(graph, start, visited, path)
+print("BFS Traversal Path:", traversedpath)
+```
+## Output:
+
+<img width="587" height="480" alt="Screenshot 2026-12-03 123320" src="https://github.com/user-attachments/assets/f8f7bea8-649b-4ab5-be81-3dbf83594ff0" />
+
 <h3>Result:</h3>
 <hr>
 <p>Thus,a Graph was constructed and implementation of Breadth First Search for the same graph was done successfully.</p>
